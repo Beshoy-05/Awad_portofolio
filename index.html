@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --secondary: #1e40af;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --accent: #f59e0b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f1f5f9;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 2.5rem;
+        color: var(--primary);
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background-color: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.3)
+        );
+        z-index: 1;
+      }
+
+      .hero-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        max-width: 600px;
+        padding: 20px;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        font-weight: 300;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background-color: #e67e22;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* About Section */
+      .about-content {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-img {
+        width: 30%;
+        height: 100%;
+        flex: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--secondary);
+      }
+
+      .about-text p {
+        margin-bottom: 15px;
+      }
+
+      /* USP Section */
+      .usp-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .usp-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+      }
+
+      .usp-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .usp-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .usp-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      /* Timeline */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline::after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        background-color: var(--primary);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -3px;
+      }
+
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background-color: white;
+        border: 4px solid var(--primary);
+        border-radius: 50%;
+        top: 15px;
+        z-index: 1;
+      }
+
+      .left {
+        left: 0;
+      }
+
+      .right {
+        left: 50%;
+      }
+
+      .left::after {
+        right: -18px;
+      }
+
+      .right::after {
+        left: -18px;
+      }
+
+      .timeline-content {
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .timeline-date {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .timeline-title {
+        margin: 10px 0;
+        color: var(--secondary);
+      }
+
+      /* Skills */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .skill-item {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .skill-name {
+        font-weight: 600;
+      }
+
+      .skill-percent {
+        color: var(--accent);
+      }
+
+      .skill-bar {
+        height: 10px;
+        background-color: #e2e8f0;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .skill-progress {
+        height: 100%;
+        background-color: var(--primary);
+        border-radius: 5px;
+        transition: width 1s ease-in-out;
+      }
+
+      /* Experience */
+      .experience-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .experience-item {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .experience-header {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 10px;
+      }
+
+      .project-name {
+        font-size: 1.5rem;
+        color: var(--secondary);
+        margin-bottom: 5px;
+      }
+
+      .client-name {
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .experience-links {
+        margin-top: 20px;
+      }
+
+      .experience-links a {
+        color: var(--primary);
+        text-decoration: none;
+        margin-right: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .experience-links a:hover {
+        color: var(--accent);
+      }
+
+      .tools-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .tool {
+        background-color: #e2e8f0;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+
+      /* Projects */
+      .projects-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(378px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .project-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .project-content {
+        padding: 20px;
+      }
+
+      .project-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--secondary);
+      }
+
+      .project-links {
+        margin-top: 15px;
+      }
+
+      .project-links a {
+        margin-right: 15px;
+        color: var(--primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .project-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Services */
+      .services-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        text-align: center;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--secondary);
+      }
+
+      /* Testimonials */
+      .testimonials-container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .testimonial-slide {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+        display: none;
+      }
+
+      .testimonial-slide.active {
+        display: block;
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      .client-info {
+        display: flex;
+        align-items: center;
+      }
+
+      .client-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 20px;
+      }
+
+      .client-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .client-position {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+
+      .testimonial-nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .testimonial-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #cbd5e1;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .testimonial-dot.active {
+        background-color: var(--primary);
+      }
+
+      /* CTA */
+      .cta {
+        background-color: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        border-radius: 10px;
+      }
+
+      .cta-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .cta-text {
+        max-width: 600px;
+        margin: 0 auto 30px;
+      }
+
+      .cta-btn {
+        background-color: white;
+        color: var(--primary);
+        font-weight: 600;
+        padding: 15px 40px;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .cta-btn:hover {
+        background-color: var(--accent);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 50px 0 20px;
+        text-align: center;
+      }
+
+      .social-links {
+        margin-bottom: 30px;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 10px;
+        transition: color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--accent);
+      }
+
+      .copyright {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .about-content {
+          flex-direction: column;
+        }
+
+        .about-img {
+          margin-bottom: 30px;
+        }
+
+        .usp-container {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline::after {
+          left: 31px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+
+        .timeline-item::after {
+          left: 25px;
+        }
+
+        .left::after,
+        .right::after {
+          left: 25px;
+        }
+
+        .right {
+          left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img
+        src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/84defd07-bc04-4cb0-b409-1ef2e136985c.png"
+        alt="Professional workspace with modern laptop, notebook, and coffee cup on a wooden desk"
+        class="hero-img"
+      />
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Hi, I'm Kamel Ahmed Mohamed</h1>
+          <h2 class="hero-subtitle">Full Stack Web Developer</h2>
+          <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+    <br />
+    <br />
+
+    <!-- About Section -->
+    <section id="about" class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <div class="about-img">
+          <img src="Images/kamel.jpg" />
+        </div>
+        <div class="about-text">
+          <h3>Who I Am</h3>
+          <p>
+            I build robust and maintainable back-end systems using .NET Core
+            MVC. I like designing APIs, optimizing databases, and writing clean,
+            testable code. Currently focused on building client & booking
+            management systems and improving software architecture skills.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <br />
+    <br />
+    <!-- Education Section -->
+    <section id="education" class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-date">2023 - 2027</div>
+            <h3 class="timeline-title">Bachelor's in Computer Science</h3>
+            <p>mansora university</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-date">2025</div>
+            <h3 class="timeline-title">
+              Certifacate in Full-Stack Web Development
+            </h3>
+            <p>Digital Egypt Pioneers Initiative</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br />
+    <br />
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-container">
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">HTML5</span>
+            <span class="skill-percent">95%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">CSS3</span>
+            <span class="skill-percent">90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-percent">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">.NET Core MVC</span>
+            <span class="skill-percent">80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 80%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">C#</span>
+            <span class="skill-percent">75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">SQL</span>
+            <span class="skill-percent">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br />
+    <br />
+
+    <!-- Projects -->
+    <section id="projects" class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-container">
+        <div class="project-card">
+          <img src="Images/Screenshot 2025-04-21 182139.png" class="project-img" />
+          <div class="project-content">
+            <h3 class="project-title">Music App</h3>
+            <p>
+              A music web app that fetches data from an external API to display
+              popular albums, search functionality, and detailed album
+              information pages.
+            </p>
+            <div class="project-links">
+              <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="Images/Screenshot 2025-04-21 182235.png" class="project-img" />
+          <div class="project-content">
+            <h3 class="project-title">movie app</h3>
+            <p>
+              A movie web app that fetches data from an external API to display
+              popular movies, search functionality, and detailed movie
+              information pages.
+            </p>
+            <div class="project-links">
+              <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+ <div class="project-card">
+          <img src="Images/Screenshot 2025-04-21 182436.png" class="project-img" />
+          <div class="project-content">
+            <h3 class="project-title">online accessories shop</h3>
+            <p>
+            Explore our collection of luxury watches and essential men’s accessories. From timeless timepieces to stylish leather goods, we have everything to enhance your everyday look
+
+
+            </p>
+            <div class="project-links">
+              <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <br />
+    <br />
+
+    <!-- Services -->
+    <section id="services" class="container">
+      <h2 class="section-title">Services</h2>
+      <div class="services-container">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3 class="service-title">Web Development</h3>
+          <p>
+            Custom website development from simple landing pages to complex web
+            applications with clean, maintainable code.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="service-title">Mobile-First Design</h3>
+          <p>
+            Responsive designs that work flawlessly across all devices,
+            prioritizing mobile user experience.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3 class="service-title">UI/UX Design</h3>
+          <p>
+            Beautiful, intuitive interfaces designed with user psychology and
+            conversion optimization in mind.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <br />
+    <br />
+
+    <!-- Call to Action -->
+    <section id="cta" class="container">
+      <div class="cta">
+        <h2 class="cta-title">Ready to Start Your Project?</h2>
+        <p class="cta-text">
+          I'm currently available for freelance work. If you have a project
+          you'd like to discuss or just want to say hello, get in touch!
+        </p>
+        <a href="https://wa.me/+201111857316" class="cta-btn">Contact Me</a>
+      </div>
+    </section>
+    <br />
+    <br />
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="social-links">
+          <a href="https://www.linkedin.com"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/+20 106 658 1485"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="https://www.facebook.com/"
+            ><i class="fab fa-facebook"></i
+          ></a>
+        </div>
+        <p>Email:kamelahmed241@gmail.com</p>
+        <p>Phone: +20 106 658 1485</p>
+        <p class="copyright">© 2025 Kamel Ahmed Mohamed. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Skills animation
+      document.addEventListener("DOMContentLoaded", function () {
+        const skillBars = document.querySelectorAll(".skill-progress");
+        skillBars.forEach((bar) => {
+          bar.style.width = "0";
+          setTimeout(() => {
+            bar.style.width =
+              bar.parentElement.previousElementSibling.querySelector(
+                ".skill-percent"
+              ).textContent;
+          }, 100);
+        });
+
+        // Testimonial slider
+        const testimonialSlides =
+          document.querySelectorAll(".testimonial-slide");
+        const testimonialDots = document.querySelectorAll(".testimonial-dot");
+        let currentSlide = 0;
+
+        function showSlide(index) {
+          testimonialSlides.forEach((slide) =>
+            slide.classList.remove("active")
+          );
+          testimonialDots.forEach((dot) => dot.classList.remove("active"));
+
+          testimonialSlides[index].classList.add("active");
+          testimonialDots[index].classList.add("active");
+          currentSlide = index;
+        }
+
+        testimonialDots.forEach((dot, index) => {
+          dot.addEventListener("click", () => showSlide(index));
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+          currentSlide = (currentSlide + 1) % testimonialSlides.length;
+          showSlide(currentSlide);
+        }, 5000);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute("href")).scrollIntoView({
+              behavior: "smooth",
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
